@@ -27,7 +27,9 @@ public class JsonStringParser {
 
     public static Task jsonStringToTask(String jsonString) {
         String rawData = jsonString.replace("\\{(.*?)\\}", "$1");
-        Pattern dataLinePattern = Pattern.compile("\"(.*?)\":\"(.*?)\",");
+        // A value ends at its closing quote followed by a comma or, for the last
+        // field, the closing brace, so every field is captured.
+        Pattern dataLinePattern = Pattern.compile("\"(.*?)\":\"(.*?)\"(?=\\s*[,}])");
         Matcher matcher = dataLinePattern.matcher(rawData);
         //Use list in case field amount changes
         Map<String, String> dataLines = matcher
