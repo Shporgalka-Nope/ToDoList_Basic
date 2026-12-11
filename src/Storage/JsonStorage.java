@@ -6,10 +6,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class JsonStorage {
     private List<Task> cashedTasks;
@@ -32,16 +29,10 @@ public class JsonStorage {
      * @throws IOException
      */
     private void writeToFile(List<Task> tasks) throws IOException {
-        BufferedWriter writer = new BufferedWriter(new FileWriter("tasks.json"));
-        writer.write("{");
-        writer.write("\"tasks\": [");
-        for(Task t : tasks) {
-            String jsonStringTask = JsonStringParser.taskToJsonString(t);
-            writer.write(jsonStringTask);
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter("tasks.json"))) {
+            String jsonData = JsonStringParser.taskListToJsonString(tasks);
+            writer.write(jsonData);
         }
-        writer.write("]");
-        writer.write("}");
-        writer.close();
     }
 
     private List<Task> getStoredTasksData() throws IOException {
@@ -54,18 +45,8 @@ public class JsonStorage {
         }
         BufferedReader reader = new BufferedReader(new FileReader("tasks.json"));
         String jsonData = reader.readAllAsString();
-        // Remove {tasks: []}, capture tasks inside array
-        jsonData = jsonData.replace("\\{tasks: [(.*?)]\\}", "$1");
-        Pattern taskPattern = Pattern.compile("\\{(.*?)\\}");
-        Matcher matcher = taskPattern.matcher(jsonData);
-        List<Task> tasks = new ArrayList<>();
-
-        while(matcher.find()) {
-            String stringTask = matcher.group();
-            Task newTask = JsonStringParser.jsonStringToTask(stringTask);
-            tasks.add(newTask);
-        }
-
+        String taskListJson = JsonStringParser.removeOuterFormatting(jsonData);
+        List<Task> tasks = JsonStringParser.jsonTaskListToTask(taskListJson);
         cashedTasks = tasks;
         return tasks;
     }
