@@ -1,21 +1,22 @@
 package Command;
 
+import Logger.SimpleLogger;
 import Storage.JsonStorage;
 import Task.*;
 
 import java.io.IOException;
 
 public class AddCommand implements Command {
-    private final String[] args;
     private final JsonStorage jsonStorage;
+    private final SimpleLogger logger;
 
-    public AddCommand(String[] args, JsonStorage jsonStorage) {
-        this.args = args;
+    public AddCommand(JsonStorage jsonStorage, SimpleLogger logger) {
         this.jsonStorage = jsonStorage;
+        this.logger = logger;
     }
 
     @Override
-    public void execute() {
+    public void execute(String[] args) {
         try {
             Task task = new Task(
                     jsonStorage.getAvailableId(),
@@ -24,10 +25,10 @@ public class AddCommand implements Command {
                     java.time.LocalDateTime.now(),
                     java.time.LocalDateTime.now()
             );
-            jsonStorage.save(task);
+            jsonStorage.add(task);
+            logger.logInfo(String.format("Task added successfully (ID: %d)", task.getId()));
         } catch (IOException e) {
-            System.out.println("Error: An error occurred while trying to create a new task.");
-            System.out.println("Probable cause: " + e.getMessage());
+            logger.logError("An error occurred while trying to create a new task.", e);
         }
     }
 }
