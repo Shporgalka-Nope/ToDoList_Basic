@@ -19,7 +19,7 @@ jobs:
       - run: java --version
 
       - name: Compile classes
-        run: javac -sourcepath src -d out .\src\Main.java
+        run: javac -sourcepath src -d out ./src/Main.java
 
       - name: Create jar
         run: jar -c -f todo.jar -m MANIFEST.MF -C out .
