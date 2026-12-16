@@ -41,4 +41,5 @@ jobs:
           files: todo.jar
           generate_release_notes: true
           fail_on_unmatched_files: true
+          tag_name: indev
           make_latest: true
