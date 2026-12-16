@@ -6,6 +6,8 @@ jobs:
   build:
     name: Build the project
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Setup code
