@@ -41,5 +41,6 @@ jobs:
           files: todo.jar
           generate_release_notes: true
           fail_on_unmatched_files: true
-          tag_name: indev
+          tag_name: build indev- ${{ github.run_number }}
+          name: indev build
           make_latest: true
