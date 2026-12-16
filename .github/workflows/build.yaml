@@ -35,9 +35,7 @@ jobs:
           archive: false
 
       - name: Make release
-        uses: marvinpinto/action-automatic-releases@latest
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          automatic_release_tag: "latest"
-          title: "Dev build"
           files: todo.jar
