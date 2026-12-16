@@ -36,6 +36,9 @@ jobs:
 
       - name: Make release
         uses: softprops/action-gh-release@v3
-        if: github.ref_type == 'tag'
+
         with:
           files: todo.jar
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          make_latest: true
