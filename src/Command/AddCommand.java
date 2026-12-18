@@ -18,13 +18,7 @@ public class AddCommand implements Command {
     @Override
     public void execute(String[] args) {
         try {
-            Task task = new Task(
-                    jsonStorage.getAvailableId(),
-                    args[0],
-                    TaskStatus.TODO,
-                    java.time.LocalDateTime.now(),
-                    java.time.LocalDateTime.now()
-            );
+            Task task = Task.create(jsonStorage.getAvailableId(), args[0]);
             jsonStorage.add(task);
             logger.logInfo(String.format("Task added successfully (ID: %d)", task.getId()));
         } catch (IOException e) {

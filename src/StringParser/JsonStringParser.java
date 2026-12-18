@@ -1,7 +1,8 @@
 package StringParser;
 
-import Task.Task;
+import Task.*;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -49,7 +50,13 @@ public class JsonStringParser {
                         Map.Entry::getKey,
                         Map.Entry::getValue)
                 );
-        return new Task(dataLines);
+        return new Task(
+                Integer.parseInt(dataLines.get("id")),
+                dataLines.get("description"),
+                TaskStatus.valueOf(dataLines.get("status")),
+                LocalDateTime.parse(dataLines.get("created_at")),
+                LocalDateTime.parse(dataLines.get("updated_at"))
+        );
     }
 
     public static String removeOuterFormatting(String jsonString) {

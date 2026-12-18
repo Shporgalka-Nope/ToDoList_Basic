@@ -4,7 +4,6 @@ import Exceptions.TaskNotFoundException;
 import Logger.SimpleLogger;
 import Storage.JsonStorage;
 import Task.Task;
-import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
 
 public class UpdateCommand implements Command {
@@ -25,7 +24,6 @@ public class UpdateCommand implements Command {
 
             Task foundTask = storage.findTaskById(id).orElseThrow(NoSuchElementException::new);
             foundTask.setDescription(newDescription);
-            foundTask.setUpdatedAt(LocalDateTime.now());
 
             storage.saveUpdatedTask(foundTask);
         } catch (TaskNotFoundException e) {

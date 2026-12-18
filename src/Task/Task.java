@@ -1,7 +1,6 @@
 package Task;
 
 import java.time.LocalDateTime;
-import java.util.Map;
 
 /**
  * A task class of a To-Do list.
@@ -13,7 +12,18 @@ public class Task {
     private final LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    public Task(int id, String description, TaskStatus status, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public static Task create(int id, String description) {
+        LocalDateTime now = LocalDateTime.now();
+        return new Task(id, description, TaskStatus.TODO, now, now);
+    }
+
+    public Task(int id,
+                String description,
+                TaskStatus status,
+                LocalDateTime createdAt,
+                LocalDateTime updatedAt
+    ) {
+        validateDescription(description);
         this.id = id;
         this.description = description;
         this.status = status;
@@ -21,12 +31,9 @@ public class Task {
         this.updatedAt = updatedAt;
     }
 
-    public Task(Map<String, String> dataLines) {
-        id = Integer.parseInt(dataLines.get("id"));
-        description = dataLines.get("description");
-        status = TaskStatus.valueOf(dataLines.get("status"));
-        createdAt = LocalDateTime.parse(dataLines.get("created_at"));
-        updatedAt = LocalDateTime.parse(dataLines.get("updated_at"));
+    private static void validateDescription(String desc) {
+        if(desc == null || desc.isBlank())
+            throw new IllegalArgumentException("Task description cannot be null");
     }
 
     public int getId() {
@@ -38,15 +45,28 @@ public class Task {
     }
 
     public void setDescription(String description) {
+        validateDescription(description);
         this.description = description;
+        setUpdatedAt(LocalDateTime.now());
     }
 
     public TaskStatus getStatus() {
         return status;
     }
 
-    public void setStatus(TaskStatus status) {
-        this.status = status;
+    public void setDone() {
+        this.status = TaskStatus.DONE;
+        setUpdatedAt(LocalDateTime.now());
+    }
+
+    public void setInProgress() {
+        this.status = TaskStatus.IN_PROGRESS;
+        setUpdatedAt(LocalDateTime.now());
+    }
+
+    public void setToDo() {
+        this.status = TaskStatus.TODO;
+        setUpdatedAt(LocalDateTime.now());
     }
 
     public LocalDateTime getCreatedAt() {
@@ -57,7 +77,9 @@ public class Task {
         return updatedAt;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
+    private void setUpdatedAt(LocalDateTime updatedAt) {
+        if(updatedAt == null)
+            throw new IllegalArgumentException("Task updatedAt cannot be null");
         this.updatedAt = updatedAt;
     }
 }
