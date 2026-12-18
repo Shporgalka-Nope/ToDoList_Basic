@@ -1,5 +1,6 @@
 package Storage;
 
+import Exceptions.TaskNotFoundException;
 import StringParser.JsonStringParser;
 import Task.Task;
 import java.io.*;
@@ -85,10 +86,38 @@ public class JsonStorage {
                 .findFirst();
     }
 
-    public void saveUpdatedTask(Task task) throws IOException {
+    /**
+     * Searches for task in the list by its ID, removes it, and adds the new version
+     * @param task Task to update
+     * @throws IOException
+     * @throws TaskNotFoundException in case task with such ID doesn't exist
+     */
+    public void saveUpdatedTask(Task task) throws IOException, TaskNotFoundException {
         List<Task> tasks = getStoredTasksData();
-        tasks.removeIf(t -> t.getId() == task.getId());
+        boolean someWasRemoved = tasks.removeIf(t -> t.getId() == task.getId());
+        if(!someWasRemoved) {
+            throw new TaskNotFoundException(
+                    String.format("Task list does not contain task with id: %d", task.getId())
+            );
+        }
         tasks.add(task);
+        writeToFile(tasks);
+    }
+
+    /**
+     * Finds task by ID and removes it
+     * @param id ID value of a task to look for
+     * @throws IOException
+     * @throws TaskNotFoundException in case task with such ID doesn't exist
+     */
+    public void deleteTaskById(int id) throws IOException, TaskNotFoundException {
+        List<Task> tasks = getStoredTasksData();
+        boolean someWasRemoved = tasks.removeIf(t -> t.getId() == id);
+        if(!someWasRemoved) {
+            throw new TaskNotFoundException(
+                    String.format("Task list does not contain task with id: %d", id)
+            );
+        }
         writeToFile(tasks);
     }
 }

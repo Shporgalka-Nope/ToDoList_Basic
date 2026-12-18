@@ -15,7 +15,7 @@ public class SimpleCommandFactory {
         return switch(commandName) {
             case "add" -> new AddCommand(storage, logger);
             case "update" -> new UpdateCommand(storage, logger);
-            case "delete" -> throw new RuntimeException("Command " + commandName + " is not implemented.");
+            case "delete" -> new DeleteCommand(storage, logger);
             case "list" -> throw new RuntimeException("Command " + commandName + " is not implemented.");
             default -> throw new IllegalArgumentException("Invalid command: " + commandName);
         };

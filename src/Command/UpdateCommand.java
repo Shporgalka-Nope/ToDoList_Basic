@@ -1,5 +1,6 @@
 package Command;
 
+import Exceptions.TaskNotFoundException;
 import Logger.SimpleLogger;
 import Storage.JsonStorage;
 import Task.Task;
@@ -27,6 +28,8 @@ public class UpdateCommand implements Command {
             foundTask.setUpdatedAt(LocalDateTime.now());
 
             storage.saveUpdatedTask(foundTask);
+        } catch (TaskNotFoundException e) {
+            logger.logInfo("Task with such id doesnt exist");
         } catch (Exception e) {
             logger.logError("Failed to update a task", e);
         }
