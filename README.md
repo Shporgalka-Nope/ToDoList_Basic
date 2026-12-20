@@ -1,8 +1,38 @@
 # ToDoList_Basic
 ### A basic implementation of a To-Do List in Java as a CLI tool.
-*Currently WIP*
 
-Made for [this Roadmap.sh](https://roadmap.sh/projects/task-tracker) project
+Made for this Roadmap.sh project:
+https://roadmap.sh/projects/task-tracker
+
+## Class diagram of main components:
+```mermaid
+classDiagram
+    class Main
+    Main: -JsonStorage storage
+    Main: -SimpleLogger logger
+
+    Main *-- JsonStorage
+    Main *-- SimpleLogger
+
+    class Command <<interface>>
+    Command: +execute()
+    Command <|.. AddCommand
+    Command <|.. UpdateCommand
+    Command <|.. DeleteCommand
+    Command <|.. ListCommand
+    Command <|.. MarkCommand
+
+    class SimpleCommandFactory {
+        +createCommand() Command
+    }
+
+    SimpleCommandFactory <.. JsonStorage
+    SimpleCommandFactory <.. SimpleLogger
+    SimpleCommandFactory <.. Main
+    Command <.. SimpleCommandFactory
+
+    Command <.. Main
+```
 
 ## Current structure:
 * Uses a `Task` class to represent a task
