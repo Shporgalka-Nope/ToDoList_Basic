@@ -15,12 +15,18 @@ public class DeleteCommand implements Command {
 
     @Override
     public void execute(String[] args) {
-        int taskId = Integer.parseInt(args[0]);
+        if(args.length < 1) {
+            logger.logInfo("This command requires additional arguments");
+            return;
+        }
 
         try {
+            int taskId = Integer.parseInt(args[0]);
             storage.deleteTaskById(taskId);
         } catch (TaskNotFoundException e) {
             logger.logInfo("Task with such id doesnt exist");
+        } catch (NumberFormatException e) {
+            logger.logInfo("Invalid task id");
         } catch (Exception e) {
             logger.logError("Failed to update a task", e);
         }

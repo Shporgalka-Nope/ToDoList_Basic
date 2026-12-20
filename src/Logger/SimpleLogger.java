@@ -18,7 +18,7 @@ public class SimpleLogger {
     public void logError(String logMessage, Exception e) {
         System.out.printf("[ERR]: %s \nProbable cause: %s\n",
                 logMessage,
-                e.getCause()
+                e.getMessage()
         );
     }
 }

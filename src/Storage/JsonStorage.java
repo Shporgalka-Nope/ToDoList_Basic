@@ -42,7 +42,7 @@ public class JsonStorage {
      * @return List of tasks
      * @throws IOException
      */
-    private List<Task> getStoredTasksData() throws IOException {
+    public List<Task> getStoredTasksData() throws IOException {
         if(cachedTasks != null) {
             return cachedTasks;
         }

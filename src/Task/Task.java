@@ -1,6 +1,7 @@
 package Task;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * A task class of a To-Do list.
@@ -28,12 +29,13 @@ public class Task {
         this.description = description;
         this.status = status;
         this.createdAt = createdAt;
+        validateUpdateDateTime(updatedAt);
         this.updatedAt = updatedAt;
     }
 
     private static void validateDescription(String desc) {
         if(desc == null || desc.isBlank())
-            throw new IllegalArgumentException("Task description cannot be null");
+            throw new IllegalArgumentException("Task description cannot be null or empty");
     }
 
     public int getId() {
@@ -78,8 +80,29 @@ public class Task {
     }
 
     private void setUpdatedAt(LocalDateTime updatedAt) {
-        if(updatedAt == null)
-            throw new IllegalArgumentException("Task updatedAt cannot be null");
+        validateUpdateDateTime(updatedAt);
         this.updatedAt = updatedAt;
+    }
+
+    private void validateUpdateDateTime(LocalDateTime updateDateTime) {
+        if(updateDateTime == null || updateDateTime.isBefore(createdAt))
+            throw new IllegalArgumentException();
+    }
+
+    @Override
+    public String toString() {
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
+        return String.format(
+                "{ Task: %d; " +
+                        "status: %s; " +
+                        "description: %s; " +
+                        "created at: %s " +
+                        "updated at: %s }",
+                id,
+                status,
+                description,
+                createdAt.format(format),
+                updatedAt.format(format)
+        );
     }
 }
